@@ -1,4 +1,4 @@
-# 易扩增子 (EasyAmplicon) 流程教程
+# 易扩增子 (EasyAmplicon) 流程教程-二代扩增子分析
 
 **简介:** EasyAmplicon 是一个跨平台且社区维护的开源扩增子序列分析流程，集成了数据质量控制、双端序列合并、去冗余、聚类/去噪、嵌合体检测、特征表构建、物种注释、多样性分析和可视化等模块 。该管线可在 RStudio 中一站式运行，显著降低了学习成本。  
 *EasyAmplicon is an open-source, cross-platform pipeline for amplicon sequencing data analysis. It includes modules for quality control, paired-end read merging, dereplication, clustering/denoising, chimera detection, feature table construction, taxonomic analysis, and visualization .*

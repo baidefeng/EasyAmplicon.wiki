@@ -9,20 +9,25 @@
 ## 1. 起始文件 Startup file
 
 1. **工作目录**：在分析前需设置好工作目录和软件/数据库目录（`wd` 和 `db`），并将这些路径加入环境变量。脚本在 Windows Git Bash 下运行，部分命令需切换到 Linux Bash。
+
 **Working Directory**: Before analysis, set the working directory and software/database directories (`wd` and `db`) and add these paths to the environment variables. This script is run in Windows Git Bash; some commands require switching to Linux Bash.  
 
 2. **元数据（metadata）**：在 `result/metadata.txt` 中准备样本信息表。表格至少包含三列：第一列为样本 ID（SampleID），最后一列为样本说明（Description）。可以用 `csvtk -t stat result/metadata.txt` 检查行数和列数；并用 `sed` 命令移除 Windows 换行符 `^M` 。   
+
 **Metadata**: Prepare a table of sample information in `result/metadata.txt`. The table should contain at least three columns: the first column is the sample ID (SampleID), and the last column is the sample description (Description). You can use `csvtk -t stat result/metadata.txt` to check the number of rows and columns; and use the `sed` command to remove the Windows line break characters `^M`.
 
 3. **测序数据**：将原始 Nanopore FASTQ 数据放到 `seq/` 目录，每个样本对应一个 `.fq` 或 `.fastq` 文件。通常数据以 `.gz` 压缩包形式提供，可用 `gunzip seq/*.gz` 解压（或使用支持直接读取压缩文件的软件）。可用 `seqkit stat seq/*.fastq` 统计每个文件的序列数量和长度等基本信息。
+
 **Sequencing Data**: Place the raw Nanopore FASTQ data in the `seq/` directory, with each sample corresponding to a `.fq` or `.fastq` file. Data are typically provided as `.gz` compressed files, which can be decompressed using `gunzip seq/*.gz` (or software that supports direct reading of compressed files). `seqkit stat seq/*.fastq` can be used to count basic information such as the number and length of sequences in each file.
 
    - 示例：`ls -sh seq/` 查看文件大小；`head seq/E1.fastq | cut -c1-60` 查看序列开头长度。  
    - **可选**：如果要评估数据质量分布，可使用 NanoPlot 等工具绘制读长、质量分布图（该步骤耗时较长）。  
+   
    - Example: `ls -sh seq/` to check the file size; `head seq/E1.fastq | cut -c1-60` to check the length of the beginning of the sequence.
    - **Optional**: To assess data quality distribution, use a tool such as NanoPlot to plot the read length and quality distribution (this step may take some time).
 
 4. **数据库准备**：首次运行时需解压下载好的参考数据库，如 SILVA、GTDB 和 Greengenes。将需要的数据库（例如 `SILVA_modified.fasta`）放到 `${db}/usearch/` 目录，并用 `seqkit stat` 检查序列数量。Greengenes OTU 库也需解压为 `97_otus.fa` 。
+
 **Database Preparation**: For the first run, you will need to unzip the downloaded reference databases, such as SILVA, GTDB, and Greengenes. Place the desired database (e.g., `SILVA_modified.fasta`) in the `${db}/usearch/` directory and check the sequence counts using `seqkit stat`. The Greengenes OTU library also needs to be unzipped to `97_otus.fa`.
 
 ## 2. 序列合并与重命名 Sequence merging and renaming

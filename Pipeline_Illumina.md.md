@@ -183,5 +183,10 @@ fasttree -gtr -nt tree/otus_aligned.fas > tree/otus.nwk
 - 视频教程: Meta-genome 微信公众号及课程页
 - 常见问题: FAQ 提供 Fastq 质量编码、重命名、多线程、Windows 换行符等解决方案
 
-**参考文献:** Liu *et al.* (2023)
+**参考文献:**
 
+使用此脚本，请引用下文：
+
+If used this script, please cited:
+
+Yong-Xin Liu, Lei Chen, Tengfei Ma, Xiaofang Li, Maosheng Zheng, Xin Zhou, Liang Chen, Xubo Qian, Jiao Xi, Hongye Lu, Huiluo Cao, Xiaoya Ma, Bian Bian, Pengfan Zhang, Jiqiu Wu, Ren-You Gan, Baolei Jia, Linyang Sun, Zhicheng Ju, Yunyun Gao, Tao Wen, Tong Chen. 2023. EasyAmplicon: An easy-to-use, open-source, reproducible, and community-based pipeline for amplicon data analysis in microbiome research. iMeta 2: e83. https://doi.org/10.1002/imt2.83

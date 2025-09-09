@@ -5,11 +5,12 @@ title: "EasyAmplicon Wiki"
 output: github_document
 ---
 
-# EasyAmplicon Wiki 总览
+# EasyAmplicon 总览 (Overview)
 
 EasyAmplicon 是一个简单易用的扩增子分析流程，支持二代（Illumina）和三代（PacBio、Nanopore）测序数据分析，以及分析结果统计与绘图。
+EasyAmplicon is a simple and easy-to-use amplicon analysis workflow that supports analysis of second-generation (Illumina) and third-generation (PacBio, Nanopore) sequencing data, as well as statistics and graphing of analysis results.
 
-## 快速开始
+## 快速开始 (Quick start)
 
 ```bash
 git clone https://github.com/baidefeng/EasyAmplicon

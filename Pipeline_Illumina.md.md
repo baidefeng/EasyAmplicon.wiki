@@ -183,5 +183,5 @@ fasttree -gtr -nt tree/otus_aligned.fas > tree/otus.nwk
 - 视频教程: Meta-genome 微信公众号及课程页
 - 常见问题: FAQ 提供 Fastq 质量编码、重命名、多线程、Windows 换行符等解决方案
 
-**参考文献:** Liu *et al.* (2023) ; Langille *et al.* (2013)【22
+**参考文献:** Liu *et al.* (2023)
 

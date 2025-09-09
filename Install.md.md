@@ -33,8 +33,10 @@ install.packages("argparse")
 When installing various R packages, a large amount of compilation and installation information may appear in the console. Please wait patiently for it to complete. If you encounter problems, please check your R language environment or network connection according to the prompt.
 ```
 
-Install EasyAmplicon 2(安装易扩增子2)
-Method 1. Visit the GitHub homepage, Code -- Download
+
+## Install EasyAmplicon 2(安装易扩增子2)
+
+### Method 1. Visit the GitHub homepage, Code -- Download
 
 EasyAmplicon pipeline (Positive control) https://github.com/YongxinLiu/EasyAmplicon
 
@@ -42,11 +44,12 @@ EasyMicrobiome include scripts and databases https://github.com/YongxinLiu/EasyM
 
 Download the the project in C: or D:, then unzip (keep the directoray name exact the software name)
 
-Method 2. Download by the mirror site in BaiduNetDisk: https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/soft/EasyAmplicon.tar.gz or EasyMicrobiome.tar.gz
+### Method 2. Download by the mirror site in BaiduNetDisk: https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/soft/EasyAmplicon.tar.gz or EasyMicrobiome.tar.gz
 
-Method 3. git clone https://github.com/YongxinLiu/EasyAmplicon and git clone https://github.com/YongxinLiu/EasyMicrobiome. Note: fatal: unable to access can retry.
+### Method 3. git clone https://github.com/YongxinLiu/EasyAmplicon and git clone https://github.com/YongxinLiu/EasyMicrobiome. Note: fatal: unable to access can retry.
 
-# Install Conda (安装Conda)
+## Install Conda (安装Conda)
+
 Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
 wget -c https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 

@@ -1,5 +1,5 @@
 
-# Overview (EasyAmplicon 2) 
+# EasyAmplicon 2
 
 EasyAmplicon 2 是一个简单易用的扩增子分析流程，支持二代（Illumina）和三代（PacBio、Nanopore）测序数据分析，以及分析结果统计与绘图。
 

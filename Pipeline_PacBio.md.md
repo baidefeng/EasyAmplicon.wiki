@@ -1,6 +1,6 @@
 
-# 易扩增子 (EasyAmplicon) 流程教程-PacBio Pipeline
-EasyAmplicon Tutorial - PacBio Pipeline
+# 易扩增子 (EasyAmplicon 2) 流程教程-PacBio Pipeline
+EasyAmplicon 2 Tutorial - PacBio Pipeline
 
 本工作流处理全长扩增子测序数据（如 PacBio 的 16S），生成 OTU 或 ASV 表格、分类注释以及多样性分析结果。使用 Bash/Conda 环境中的 USEARCH、VSEARCH、Cutadapt、seqkit 等命令行工具，并辅以 R 脚本进行元数据处理和过滤。主要步骤如下。
 

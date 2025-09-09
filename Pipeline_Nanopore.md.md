@@ -160,3 +160,11 @@ Reads 重标记：为每个样本的原始 FASTQ 文件加样本前缀（同样�
 结果合并：运行 emu combine-outputs 命令在不同分类等级上合并所有样本结果，生成跨样本的丰度矩阵，方便后续统计和可视化。
 
 Emu 方法省去了 OTU 构建过程，直接得到定量的物种水平丰度。原理上，Emu 采用一种期望最大化算法处理全长长读数据，以获得更准确的物种丰度预测pubmed.ncbi.nlm.nih.gov。
+
+References:
+
+使用此脚本，请引用下文：
+
+If used this script, please cited:
+
+Yong-Xin Liu, Lei Chen, Tengfei Ma, Xiaofang Li, Maosheng Zheng, Xin Zhou, Liang Chen, Xubo Qian, Jiao Xi, Hongye Lu, Huiluo Cao, Xiaoya Ma, Bian Bian, Pengfan Zhang, Jiqiu Wu, Ren-You Gan, Baolei Jia, Linyang Sun, Zhicheng Ju, Yunyun Gao, Tao Wen, Tong Chen. 2023. EasyAmplicon: An easy-to-use, open-source, reproducible, and community-based pipeline for amplicon data analysis in microbiome research. iMeta 2: e83. https://doi.org/10.1002/imt2.83

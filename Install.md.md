@@ -23,14 +23,14 @@ For example, the DADA2 package is hosted on Bioconductor and needs to be install
 Please open your R or Rstudio, and enter and execute the following commands in the Console:
 
 ```r
-First, install BiocManager's core management tool, BiocManager
+# First, install BiocManager's core management tool, BiocManager
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 # Then, install DADA2 via BiocManager
 BiocManager::install("dada2")
 # In addition, some R packages can be installed in the conventional way. For example, if you need the argparse package to parse command line arguments, you can use:
 install.packages("argparse")
-When installing various R packages, a large amount of compilation and installation information may appear in the console. Please wait patiently for it to complete. If you encounter problems, please check your R language environment or network connection according to the prompt.
+# When installing various R packages, a large amount of compilation and installation information may appear in the console. Please wait patiently for it to complete. If you encounter problems, please check your R language environment or network connection according to the prompt.
 ```
 
 
@@ -50,8 +50,10 @@ Download the the project in C: or D:, then unzip (keep the directoray name exact
 
 ## Install Conda (安装Conda)
 
-Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
+# Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
+```r
 wget -c https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
 
 Install, -b for batch, -f for no prompt, -p for directory, type yes for license agreement
 bash Miniconda3-latest-Linux-x86_64.sh -b -f 

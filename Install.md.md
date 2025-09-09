@@ -21,6 +21,8 @@ Baidu Net Disk：https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315
 Note: If an R package is missing, you can install it separately using the following methods
 For example, the DADA2 package is hosted on Bioconductor and needs to be installed via BiocManager.
 Please open your R or Rstudio, and enter and execute the following commands in the Console:
+
+```r
 First, install BiocManager's core management tool, BiocManager
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
@@ -29,6 +31,8 @@ BiocManager::install("dada2")
 # In addition, some R packages can be installed in the conventional way. For example, if you need the argparse package to parse command line arguments, you can use:
 install.packages("argparse")
 When installing various R packages, a large amount of compilation and installation information may appear in the console. Please wait patiently for it to complete. If you encounter problems, please check your R language environment or network connection according to the prompt.
+```
+
 Install EasyAmplicon 2(安装易扩增子2)
 Method 1. Visit the GitHub homepage, Code -- Download
 

@@ -12,11 +12,11 @@ EasyAmplicon is a simple and easy-to-use amplicon analysis workflow that support
 
 ## 快速开始 (Quick start)
 
-```bash
-git clone https://github.com/baidefeng/EasyAmplicon
-cd EasyAmplicon
-bash Install.sh
-```
+Using Windows 10+ as example:
+1. Open RStudio, set termianl as Git Bash (Tools -- Global Options -- Terminal -- New termianls -- Git Bash -- OK)
+2. File -- Open File -- EasyAmplicon folder -- pipeline.sh (windows/linux) or pipeline_mac.sh (mac)
+3. Setup the work directory(wd), and EasyMicrobiome directory(db), then run each line by click run in top right corner
+
 
 ## 分析流程模块
 

@@ -1,12 +1,16 @@
-# 易扩增子 (EasyAmplicon2) 使用指南-分析和绘图流程
+
+# 易扩增子 (EasyAmplicon2) 流程教程-StatPlots
 
 **易扩增子 (EasyAmplicon)** 是一个跨平台、开源的宏基因组扩增子序列分析流程，旨在简化生物群落测序数据的分析过程。该管道集成了30多个常用模块，涵盖从原始数据质控、序列合并，到去重、聚类/去噪、嵌合体检测、特征表生成、分类学多样性与组成分析，以及生物标志物发现和高质量可视化等几乎所有分析环节。版本2.0 相较于1.0版，扩展支持第三代全长扩增子测序数据（如 PacBio、Nanopore、Qitan 等平台），并集成了DADA2、Emu等主流工具，实现了从多种测序平台产生的原始序列到可直接发表的可视化图形的一站式工作流。易扩增子采用R语言和脚本化操作，用户可通过RStudio调用各类分析脚本，同时也提供了命令行工具，方便批量化处理。
+(EasyAmplicon is a cross-platform, open-source metagenomic amplicon sequence analysis pipeline designed to simplify the analysis of biome sequencing data. The pipeline integrates over 30 commonly used modules, covering nearly every analytical step, from raw data quality control and sequence merging to duplicate removal, clustering/denoising, chimera detection, feature table generation, taxonomic diversity and composition analysis, biomarker discovery, and high-quality visualization. Compared to version 1.0, version 2.0 expands support for third-generation, full-length amplicon sequencing data (e.g., from PacBio, Nanopore, and Qitan platforms) and integrates mainstream tools such as DADA2 and Emu, enabling a one-stop workflow from raw sequences generated from various sequencing platforms to publication-ready visualizations. EasyAmplicon utilizes the R programming language and scripting capabilities, allowing users to call various analysis scripts through RStudio. Command-line tools are also provided for batch processing.)
 
 管道可部署于Windows、Mac OS和Linux系统，安装使用简单迅速。以下以易扩增子2.0版为例，介绍其主要功能模块与使用方法（所有命令均以Rscript或bash脚本形式运行）。
+(The pipeline can be deployed on Windows, Mac OS, and Linux systems, making installation and use quick and easy. Below, using EasyAmplicon version 2.0 as an example, we'll introduce its key functional modules and usage instructions (all commands are run as Rscript or bash scripts).)
 
-## 安装与环境配置
+## 安装与环境配置 Installation and environment configuration
 
 在使用易扩增子前，需要设置工作目录和软件库路径，并将脚本路径添加到环境变量中。以下示例假设将软件安装于`EasyMicrobiome`文件夹中，工作目录为`/c/amplicon2`（Windows）；Linux/Mac用户路径可相应调整。每次在RStudio或终端中运行前，执行以下命令：
+(Before using EasyMicrobiome, you need to set your working directory and library path, and add the script path to your environment variables. The following examples assume the software is installed in the `EasyMicrobiome` folder, and the working directory is `/c/amplicon2` (Windows); Linux/Mac users can adjust the path accordingly. Before running each script in RStudio or Terminal, execute the following command:)
 ```bash
 wd=/c/amplicon2
 =db=/c/EasyMicrobiome
@@ -15,12 +19,14 @@ cd ${wd}
 ```
 
 完成环境配置后，可根据数据类型（Illumina、PacBio或Nanopore）进入相应子目录，执行后续分析命令。
+(After completing the environment configuration, you can enter the corresponding subdirectory according to the data type (Illumina, PacBio, or Nanopore) to execute subsequent analysis commands.)
 
 ## 多样性分析 (Diversity Analysis)
 
 易扩增子提供丰富的微生物多样性分析工具，支持**Alpha多样性**和**Beta多样性**可视化。
+(EasyAmplicon provides a wealth of microbial diversity analysis tools and supports visualization of **Alpha diversity** and **Beta diversity**.)
 
-### Alpha多样性
+### Alpha多样性 Alpha diversity
 
 #### 1. 箱线图 (Boxplot)
 ```bash
@@ -32,12 +38,12 @@ Rscript ${db}/script/alpha_div_box.R --input result/alpha/vegan.txt --metadata r
 Rscript ${db}/script/alpha_rare_curve.R --input result/alpha/alpha_rare.txt --design result/metadata.txt --group Group --output result/alpha/ --width 120 --height 78
 ```
 
-#### 3. Venn图
+#### 3. Venn图 Venn plot
 ```bash
 Rscript ${db}/script/venn.R --input result/alpha/otu_group_exist.txt --groups All,KO,OE,WT --output result/alpha/venn.pdf
 ```
 
-### Beta多样性
+### Beta多样性 Beta diversity
 
 #### 1. 距离矩阵热图 (pheatmap)
 ```bash
@@ -54,7 +60,7 @@ Rscript ${db}/script/beta_PCoA.R --input result/otutab.txt --metadata result/met
 Rscript ${db}/script/beta_cpcoa.R --input result/beta/bray_curtis.txt --design result/metadata.txt --group Group --output result/beta/bray_curtis.cpcoa.pdf --width 89 --height 59
 ```
 
-## 物种组成 (Taxonomy) 分析
+## 物种组成 (Taxonomy) 分析 Species composition (Taxonomy) analysis
 
 ### 堆叠柱状图 (Stacked Bar Plot)
 ```bash

@@ -13,7 +13,7 @@ Using Windows 10+ as example:
 3. Setup the work directory(wd), and EasyMicrobiome directory(db), then run each line by click run in top right corner
 
 
-## 分析流程模块
+## Analysis pipelines (分析流程)
 
 - [Software and database installation 软件和数据库安装](Install.md)  
 

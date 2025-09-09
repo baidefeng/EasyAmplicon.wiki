@@ -17,28 +17,12 @@ Using Windows 10+ as example:
 
 - [Software and database installation 软件和数据库安装](Install.md)  
 
-- [二代扩增子分析流程](Pipeline_Illumina.md)  
-  执行命令：
-  ```bash
-  bash pipeline.sh
-  ```
+- [Second-generation amplicon analysis pipeline 二代扩增子分析流程](Pipeline_Illumina.md)  
 
-- [三代 PacBio 数据分析流程](Pipeline_PacBio.md)  
-  执行命令：
-  ```bash
-  bash PacBio_pipeline.sh
-  ```
+- [PacBio amplicon data analysis pipeline PacBio扩增子数据分析流程](Pipeline_PacBio.md)  
 
-- [三代 Nanopore 数据分析流程](Pipeline_Nanopore.md)  
-  执行命令：
-  ```bash
-  bash Nanopore_pipeline.sh
-  ```
+- [Nanopore amplicon data analysis pipeline Nanopore扩增子数据分析流程](Pipeline_Nanopore.md)  
 
-- [统计与绘图流程](StatPlots.md)  
-  执行命令：
-  ```bash
-  bash StatPlots.sh
-  ```
+- [Statistics and illustration pipeline 统计与绘图流程](StatPlots.md)  
 
 

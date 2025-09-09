@@ -3,19 +3,20 @@
 
 FTP: [Filezilla](https://filezilla-project.org/index.php) visiting FTP download.nmdc.cn in anonymous. In tools directory, you can find all the software and packages in amplicon and different system supporting such mac, win
 Baidu Net Disk：https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315
-Please install the dependency software according with you system (Win/Mac/Linux).
 
-R 4.x.x for run R scripts https://www.r-project.org/, also recommended install Rtools for install source code packages.
+## Please install the dependency software according with you system (Win/Mac/Linux).
 
-RStudio 2025.xx.x is a integrated development environment for R https://posit.co/download/rstudio-desktop/
+-- R 4.x.x for run R scripts https://www.r-project.org/, also recommended install Rtools for install source code packages.
 
-STAMP v2.1.3 http://kiwi.cs.dal.ca/Software/STAMP
+-- RStudio 2025.xx.x is a integrated development environment for R https://posit.co/download/rstudio-desktop/
 
-Git for Windows 2.xx.x (Windows only) http://gitforwindows.org/
+-- STAMP v2.1.3 http://kiwi.cs.dal.ca/Software/STAMP
 
-R packages quick install
+-- Git for Windows 2.xx.x (Windows only) http://gitforwindows.org/
 
-The statistics and visualization may require > 500 R packages. Installation is time-consuming and may also rely on other compilation tools. You can download all needed R packages in https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/win/4.x.zip or db/mac/R4.2_mac_libraryX86_64.zip, then unzip and take the 4.x folder in C:\Users[$UserName]\AppData\Local\R\win-library\
+-- R packages quick install
+
+## The statistics and visualization may require > 500 R packages. Installation is time-consuming and may also rely on other compilation tools. You can download all needed R packages in https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/win/4.x.zip or db/mac/R4.2_mac_libraryX86_64.zip, then unzip and take the 4.x folder in C:\Users[$UserName]\AppData\Local\R\win-library\
 
 Note: If an R package is missing, you can install it separately using the following methods
 For example, the DADA2 package is hosted on Bioconductor and needs to be installed via BiocManager.

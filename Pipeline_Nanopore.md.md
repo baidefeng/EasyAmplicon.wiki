@@ -1,9 +1,9 @@
 
-# 易扩增子 (EasyAmplicon) 流程教程-Nanopore Pipeline
+# 易扩增子 (EasyAmplicon 2) 流程教程-Nanopore Pipeline
 
-**EasyAmplicon2** 是一个用于扩增子测序数据的全流程分析管线，支持从原始数据到物种注释、丰度分析和多样性分析等多种常见步骤 。该流程集成了质控、去冗余、去嵌合、物种注释、多样性计算和可视化等模块，并且所有步骤都可在 RStudio 中运行  。下文按步骤详细介绍针对第三代全长扩增子（如 Nanopore）测序数据的分析流程。
+**EasyAmplicon 2** 是一个用于扩增子测序数据的全流程分析管线，支持从原始数据到物种注释、丰度分析和多样性分析等多种常见步骤 。该流程集成了质控、去冗余、去嵌合、物种注释、多样性计算和可视化等模块，并且所有步骤都可在 RStudio 中运行  。下文按步骤详细介绍针对第三代全长扩增子（如 Nanopore）测序数据的分析流程。
 
-**EasyAmplicon2** is a comprehensive analysis pipeline for amplicon sequencing data, supporting common steps from raw data to species annotation, abundance analysis, and diversity analysis. The pipeline integrates modules for quality control, de-redundancy, de-chimerism, species annotation, diversity calculation, and visualization, and all steps can be run in RStudio. The following steps provide a detailed, step-by-step analysis pipeline for third-generation, full-length amplicon sequencing data (e.g., Nanopore sequencing).
+**EasyAmplicon 2** is a comprehensive analysis pipeline for amplicon sequencing data, supporting common steps from raw data to species annotation, abundance analysis, and diversity analysis. The pipeline integrates modules for quality control, de-redundancy, de-chimerism, species annotation, diversity calculation, and visualization, and all steps can be run in RStudio. The following steps provide a detailed, step-by-step analysis pipeline for third-generation, full-length amplicon sequencing data (e.g., Nanopore sequencing).
 
 
 ## 1. 起始文件 Startup file

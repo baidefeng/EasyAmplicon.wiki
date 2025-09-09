@@ -1,10 +1,5 @@
 
----
-title: "EasyAmplicon Wiki"
-output: github_document
----
-
-# EasyAmplicon Wiki
+# EasyAmplicon
 
 EasyAmplicon 是一个简单易用、开源且可复现的扩增子数据分析流程，支持二代（Illumina）和三代（PacBio、Nanopore）测序数据分析，以及分析结果的统计与绘图。
 

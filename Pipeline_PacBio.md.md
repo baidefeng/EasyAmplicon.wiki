@@ -1,4 +1,4 @@
-# EasyAmplicon 2 PacBio Pipeline (USEARCH/VSEARCH)
+# EasyAmplicon 2 PacBio Pipeline
 
 This pipeline processes full-length amplicon sequencing data (e.g. 16S from PacBio) to produce curated feature tables (OTUs or ASVs), taxonomic annotations, and diversity analyses. It uses command-line tools (USEARCH, VSEARCH, Cutadapt, seqkit) under a Bash/Conda environment, with helper R scripts for metadata and filtering. The main steps are outlined below.
 

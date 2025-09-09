@@ -93,7 +93,8 @@ conda env list
 
 ```
 
-Create, install and activate the easyamplicon2 environment
+## Create, install and activate the easyamplicon2 environment
+
 **Note: Choose one of the two options: direct installation or download and unzip for installation. If one method fails, try the other.**
 cd EasyAmplicon2
 

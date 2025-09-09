@@ -1,44 +1,70 @@
-# EasyAmplicon2 Nanopore 流程
+
+# 易扩增子 (EasyAmplicon) 流程教程-Nanopore Pipeline
 
 **EasyAmplicon2** 是一个用于扩增子测序数据的全流程分析管线，支持从原始数据到物种注释、丰度分析和多样性分析等多种常见步骤 。该流程集成了质控、去冗余、去嵌合、物种注释、多样性计算和可视化等模块，并且所有步骤都可在 RStudio 中运行  。下文按步骤详细介绍针对第三代全长扩增子（如 Nanopore）测序数据的分析流程。
 
-## 1. 起始文件
+**EasyAmplicon2** is a comprehensive analysis pipeline for amplicon sequencing data, supporting common steps from raw data to species annotation, abundance analysis, and diversity analysis. The pipeline integrates modules for quality control, de-redundancy, de-chimerism, species annotation, diversity calculation, and visualization, and all steps can be run in RStudio. The following steps provide a detailed, step-by-step analysis pipeline for third-generation, full-length amplicon sequencing data (e.g., Nanopore sequencing).
 
-1. **工作目录**：在分析前需设置好工作目录和软件/数据库目录（`wd` 和 `db`），并将这些路径加入环境变量。脚本在 Windows Git Bash 下运行，部分命令需切换到 Linux Bash。  
+
+## 1. 起始文件 Startup file
+
+1. **工作目录**：在分析前需设置好工作目录和软件/数据库目录（`wd` 和 `db`），并将这些路径加入环境变量。脚本在 Windows Git Bash 下运行，部分命令需切换到 Linux Bash。
+1. **Working Directory**: Before analysis, set the working directory and software/database directories (`wd` and `db`) and add these paths to the environment variables. This script is run in Windows Git Bash; some commands require switching to Linux Bash.  
+
 2. **元数据（metadata）**：在 `result/metadata.txt` 中准备样本信息表。表格至少包含三列：第一列为样本 ID（SampleID），最后一列为样本说明（Description）。可以用 `csvtk -t stat result/metadata.txt` 检查行数和列数；并用 `sed` 命令移除 Windows 换行符 `^M` 。   
+2. **Metadata**: Prepare a table of sample information in `result/metadata.txt`. The table should contain at least three columns: the first column is the sample ID (SampleID), and the last column is the sample description (Description). You can use `csvtk -t stat result/metadata.txt` to check the number of rows and columns; and use the `sed` command to remove the Windows line break characters `^M`.
+
 3. **测序数据**：将原始 Nanopore FASTQ 数据放到 `seq/` 目录，每个样本对应一个 `.fq` 或 `.fastq` 文件。通常数据以 `.gz` 压缩包形式提供，可用 `gunzip seq/*.gz` 解压（或使用支持直接读取压缩文件的软件）。可用 `seqkit stat seq/*.fastq` 统计每个文件的序列数量和长度等基本信息。
+3. **Sequencing Data**: Place the raw Nanopore FASTQ data in the `seq/` directory, with each sample corresponding to a `.fq` or `.fastq` file. Data are typically provided as `.gz` compressed files, which can be decompressed using `gunzip seq/*.gz` (or software that supports direct reading of compressed files). `seqkit stat seq/*.fastq` can be used to count basic information such as the number and length of sequences in each file.
 
    - 示例：`ls -sh seq/` 查看文件大小；`head seq/E1.fastq | cut -c1-60` 查看序列开头长度。  
    - **可选**：如果要评估数据质量分布，可使用 NanoPlot 等工具绘制读长、质量分布图（该步骤耗时较长）。  
+   - Example: `ls -sh seq/` to check the file size; `head seq/E1.fastq | cut -c1-60` to check the length of the beginning of the sequence.
+   - **Optional**: To assess data quality distribution, use a tool such as NanoPlot to plot the read length and quality distribution (this step may take some time).
 
 4. **数据库准备**：首次运行时需解压下载好的参考数据库，如 SILVA、GTDB 和 Greengenes。将需要的数据库（例如 `SILVA_modified.fasta`）放到 `${db}/usearch/` 目录，并用 `seqkit stat` 检查序列数量。Greengenes OTU 库也需解压为 `97_otus.fa` 。
+4. **Database Preparation**: For the first run, you will need to unzip the downloaded reference databases, such as SILVA, GTDB, and Greengenes. Place the desired database (e.g., `SILVA_modified.fasta`) in the `${db}/usearch/` directory and check the sequence counts using `seqkit stat`. The Greengenes OTU library also needs to be unzipped to `97_otus.fa`.
 
-## 2. 序列合并与重命名
+## 2. 序列合并与重命名 Sequence merging and renaming
 
 对于 Nanopore 全长扩增子数据，每个样本已有一条长读，一般无需合并双端。该步骤主要对序列进行“重命名”和整合：
+For Nanopore full-length amplicon data, each sample already has a long read, so there is generally no need to merge paired ends. This step mainly "renaming" and integrating the sequences:
 
 - **重命名（Prefix）**：为了追踪来源，每条序列添加样本前缀。例如，使用 `usearch -fastx_relabel seq/E1.fastq -fastqout temp/E1.merged.fastq -prefix E1.` 命令将文件中所有序列 ID 都加上 `E1.` 前缀。可以利用循环批量处理 `metadata.txt` 中列出的所有样本 。  
-- **整合所有样本**：将重命名后的所有样本序列合并到一个文件，`cat temp/*merged.fastq > temp/all.fq`。请注意样本名前缀不能包含“.”，否则后续生成的特征表列名会异常过多，影响分析效率。  
+- **Rename (Prefix): To track the source, add a sample prefix to each sequence. For example, use `usearch -fastx_relabel seq/E1.fastq -fastqout temp/E1.merged.fastq -prefix E1.` to prefix all sequence IDs in the file with `E1.`. This can be batch processed using a loop for all samples listed in `metadata.txt`.
+
+- **整合所有样本**：将重命名后的所有样本序列合并到一个文件，`cat temp/*merged.fastq > temp/all.fq`。请注意样本名前缀不能包含“.”，否则后续生成的特征表列名会异常过多，影响分析效率。
+**Merge all samples**: Merge all renamed sample sequences into a single file using `cat temp/*merged.fastq > temp/all.fq`. Note that the sample name prefix cannot contain a dot (.). Otherwise, the generated feature table will have too many columns, affecting analysis efficiency.  
 
 整合后可用 `head` 检查序列名，确保前缀正确无误。这样每条序列的 ID 形式类似 `E1.read123…`，方便后续区分样本。
+After integration, you can use `head` to check the sequence names to ensure the prefix is ​​correct. This will give each sequence an ID similar to `E1.read123…`, making it easier to distinguish samples later.
 
-## 3. 切除引物与质量控制
+## 3. 切除引物与质量控制 Remove primers and quality control
 
 切除扩增子的引物序列并进行质量过滤，以保证后续分析的准确性。一般使用 `cutadapt` 或 `NanoFilt` 等工具：
+Remove the primer sequence of the amplicon and perform quality filtering to ensure the accuracy of subsequent analysis. Generally, tools such as `cutadapt` or `NanoFilt` are used:
 
 - **引物去除**：使用 `cutadapt` 命令同时指定正向和反向引物序列（例如 `-g "AGAGTTTGATCCTGGCTCAG...AAGTCSTAACAAGGTADCCSTA"`），`--discard-untrimmed` 丢弃未找到引物的序列，输出到 `temp/allfilter.fq`。运行时可加多线程，如 `-j 20` 以提高速度。  
+- **Primer removal**: Use `cutadapt` to specify both forward and reverse primer sequences (e.g. `-g "AGAGTTTGATCCTGGCTCAG...AAGTCSTAACAAGGTADCCSTA"`), and `--discard-untrimmed` to discard sequences where no primers were found. Output is to `temp/allfilter.fq`. You can use multithreading, such as `-j 20`, to increase speed.
+
 - **长度和质量过滤**：第三代测序读长较长，常先根据长度范围（例如 1200–1800 bp）进行筛选。方法1：使用 `vsearch --fastx_filter` 设置 `--fastq_minlen 1200 --fastq_maxlen 1800`，同时设定 `--fastq_maxee`（最大期望错误数）和 `--fastq_qmax`（质量编码上限）参数完成质量过滤，输出为 fasta 格式。示例：`vsearch --fastx_filter temp/allfilter.fq --fastq_minlen 1200 --fastq_maxlen 1800 --fastaout temp/filtered.fa --fastq_maxee 30 --fastq_qmax 93`。这里采用较高的最大期望错误（maxEE=30，对应Q≈17）以保留较多有效序列。  
+**Length and quality filtering**: Third-generation sequencing reads are long, so they are often filtered based on a length range (e.g., 1200–1800 bp). Method 1: Use `vsearch --fastx_filter` with `--fastq_minlen 1200 --fastq_maxlen 1800`, along with `--fastq_maxee` (maximum expected error) and `--fastq_qmax` (quality encoding limit) parameters to perform quality filtering and output in fasta format. Example: `vsearch --fastx_filter temp/allfilter.fq --fastq_minlen 1200 --fastq_maxlen 1800 --fastaout temp/filtered.fa --fastq_maxee 30 --fastq_qmax 93`. A higher maximum expected error (maxEE=30, corresponding to Q≈17) is used here to retain more valid sequences.
+
 - **可选方法2**：使用 `NanoFilt`，例如 `cat temp/allfilter.fq | NanoFilt -l 1200 -q 20 --headcrop 10 --maxlength 1800 > temp/filtered.fastq`，先删去前 10 bp，然后保留长度在 [1200,1800] 且质量≥20 的序列。  
+- **Optional Method 2**: Use `NanoFilt`, for example, `cat temp/allfilter.fq | NanoFilt -l 1200 -q 20 --headcrop 10 --maxlength 1800 > temp/filtered.fastq`, first delete the first 10 bp, and then retain sequences with a length in [1200,1800] and a quality ≥ 20.
 
 过滤后得到的 `temp/filtered.fa`（或 `.fastq`）为通过质量筛选的序列集，可用 `head` 等命令查看格式是否正确。
+The `temp/filtered.fa` (or `.fastq`) obtained after filtering is the sequence set that passed the quality screening. You can use commands such as `head` to check whether the format is correct.
 
-## 4. 去冗余、聚类/去噪
+## 4. 去冗余、聚类/去噪 De-redundancy, clustering/denoising
 
 ### 4.1 序列去冗余（dereplicate）
 
 使用 **VSEARCH** 等工具将完全相同的序列合并为一个，以减少冗余计算：例如 `vsearch --derep_fulllength temp/filtered.fa --fasta_width 0 --sizeout --relabel Uni_ --output temp/uniques.fa --minuniquesize 1`。此命令输出 `uniques.fa`，其中每条序列名类似 `Uni_1;size=5` 表示该序列在所有样本中出现 5 次。第三代长读往往无冗余（size=1），可根据需要调整 `--minuniquesize` 过滤极低丰度序列。
 
-### 4.2 OTU 聚类或 ASV 去噪
+Use tools like **VSEARCH** to merge identical sequences into a single one to reduce redundant calculations: for example, `vsearch --derep_fulllength temp/filtered.fa --fasta_width 0 --sizeout --relabel Uni_ --output temp/uniques.fa --minuniquesize 1`. This command outputs `uniques.fa`, where each sequence is named like `Uni_1;size=5`, indicating that the sequence occurs five times across all samples. Third-generation long reads are often non-redundant (size=1), so `--minuniquesize` can be adjusted as needed to filter out extremely low-abundance sequences.
+
+### 4.2 OTU 聚类或 ASV 去噪 OTU clustering or ASV denoising
 
 有两种常见策略：**一）97% OTU 聚类** 或 **二）ASV 去噪**（如 UNOISE3）：
 

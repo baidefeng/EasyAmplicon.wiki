@@ -141,13 +141,6 @@ iqtree -s otus_aligned.fas -bb 1000 -alrt 1000 -nt AUTO -pre iqtree/otus
 
 ---
 
-**References / 参考文献:**
-
-- USEARCH/VSEARCH 聚类与嵌合体去除 / clustering and chimera removal
-- DADA2 ASV 推断 / ASV inference
-- 多样性指标（丰富度、Shannon、Simpson）/ Diversity metrics (richness, Shannon, Simpson)
-- 功能预测 / Functional prediction: PICRUSt2
-
 本工作流将原始 PacBio 扩增子数据转化为计数表、多样性指标、系统发育树及预测功能谱，便于后续分析。
 
 **References:**

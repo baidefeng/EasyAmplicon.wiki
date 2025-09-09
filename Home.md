@@ -14,7 +14,7 @@ Using Windows 10+ as example:
 
 ## 分析流程模块
 
-- [软件和数据库安装](Install.md)  
+- [Software and database installation 软件和数据库安装](Install.md)  
 
 - [二代扩增子分析流程](Pipeline_Illumina.md)  
   执行命令：

@@ -13,7 +13,7 @@ STAMP v2.1.3 http://kiwi.cs.dal.ca/Software/STAMP
 
 Git for Windows 2.xx.x (Windows only) http://gitforwindows.org/
 
-R packages quick install
+## R packages quick install
 
 The statistics and visualization may require > 500 R packages. Installation is time-consuming and may also rely on other compilation tools. You can download all needed R packages in https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/win/4.x.zip or db/mac/R4.2_mac_libraryX86_64.zip, then unzip and take the 4.x folder in C:\Users[$UserName]\AppData\Local\R\win-library\
 

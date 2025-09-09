@@ -5,7 +5,7 @@ EasyAmplicon 是一个简单易用的扩增子分析流程，支持二代（Illu
 
 EasyAmplicon is a simple and easy-to-use amplicon analysis workflow that supports analysis of second-generation (Illumina) and third-generation (PacBio, Nanopore) sequencing data, as well as statistics and graphing of analysis results.
 
-## 快速开始 (Quick start)
+##  Quick start (快速开始)
 
 Using Windows 10+ as example:
 1. Open RStudio, set termianl as Git Bash (Tools -- Global Options -- Terminal -- New termianls -- Git Bash -- OK)

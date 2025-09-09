@@ -12,7 +12,7 @@ bash Install.sh
 ```
 
 运行对应脚本：
-- 二代扩增子分析：`bash pipeline.sh`
+- 二代扩增子分析：`[text](url)`
 - 三代 PacBio 数据：`bash PacBio_pipeline.sh`
 - 三代 Nanopore 数据：`bash Nanopore_pipeline.sh`
 - 统计与绘图：`bash StatPlots.sh`

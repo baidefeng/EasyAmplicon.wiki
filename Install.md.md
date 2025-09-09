@@ -98,6 +98,8 @@ conda env list
 **Note: Choose one of the two options: direct installation or download and unzip for installation. If one method fails, try the other.**
 cd EasyAmplicon2
 
+```bash
+
 ## Method 1. Direct installation
 conda env create -f EasyAmplicon2.yaml
 conda activate easyamplicon2
@@ -108,9 +110,10 @@ s=easyamplicon2
 soft=~/miniconda3
 
 ### Download and install
-百度网盘下载链接：Baidu Net Disk：https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315
-文件路径：db/amplicon/easyamplicon2.tar.gz
-File path: db/amplicon/easyamplicon2.tar.gz
+
+# 百度网盘下载链接：Baidu Net Disk：https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315
+# 文件路径：db/amplicon/easyamplicon2.tar.gz
+# File path: db/amplicon/easyamplicon2.tar.gz
 
 ### Specify installation directory
 mkdir -p ${soft}/envs/${s}
@@ -123,3 +126,5 @@ conda activate ${s}
 
 ### The easyamplicon2 environment contains most of the analysis software
 conda unpack
+
+```

@@ -50,33 +50,32 @@ Download the the project in C: or D:, then unzip (keep the directoray name exact
 
 ## Install Conda (安装Conda)
 
+```bash
 # Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
-```r
 wget -c https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 
-
-Install, -b for batch, -f for no prompt, -p for directory, type yes for license agreement
+# Install, -b for batch, -f for no prompt, -p for directory, type yes for license agreement
 bash Miniconda3-latest-Linux-x86_64.sh -b -f 
 
-Activate, then close and reopen the terminal, success if (base) appears before the prompt
+# Activate, then close and reopen the terminal, success if (base) appears before the prompt
 ~/miniconda3/condabin/conda init
 source ~/.bashrc
 
-Check version, conda 25.5.1, python 3.13.5
+# Check version, conda 25.5.1, python 3.13.5
 conda -V  # 25.5.1
 python --version  # 3.13.5
 
-Add frequently used channels
+# Add frequently used channels
 conda config --add channels bioconda # 生物软件 / Bioconda for bioinformatics software
 conda config --add channels conda-forge # Highest priority / Conda-forge has the highest priority
 
-The default conda configuration file is ~/.condarc. Check the configuration file location
+# The default conda configuration file is ~/.condarc. Check the configuration file location
 
-You are using a new version of Conda (≥24), which requires users to manually accept the Terms of Service (ToS) for each source, otherwise the corresponding channel cannot be used.
+# You are using a new version of Conda (≥24), which requires users to manually accept the Terms of Service (ToS) for each source, otherwise the corresponding channel cannot be used.
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 
-mamba is a CLI tool for managing environments. Compared to conda, mamba rewrites some of conda's functions in C++, significantly improving operational efficiency. It can perform parallel downloads and uses libsolv from the rpm package management tool to resolve environment dependencies faster.
+# mamba is a CLI tool for managing environments. Compared to conda, mamba rewrites some of conda's functions in C++, significantly improving operational efficiency. It can perform parallel downloads and uses libsolv from the rpm package management tool to resolve environment dependencies faster.
 conda install mamba -y
 mamba install pandas -y
 mamba install conda-pack -y
@@ -86,11 +85,13 @@ conda config --set channel_priority flexible #禁用仓库优先级 / Disable ch
 
 conda config --show-sources
 
-List conda environments
+# List conda environments
 conda env list
-For more Chinese tutorials on conda installation and use, please refer to: [Nature Method: Bioconda solves the trouble of biological software installation](https://mp.weixin.qq.com/s/SzJswztVB9rHVh3Ak7jpfA)
+# For more Chinese tutorials on conda installation and use, please refer to: [Nature Method: Bioconda solves the trouble of biological software installation](https://mp.weixin.qq.com/s/SzJswztVB9rHVh3Ak7jpfA)
 
 [Mastering Conda Software Installation in One Article: Virtual Environments, Software Channels, Accelerating Solving, and Cross-Server Migration](https://mp.weixin.qq.com/s/tKAU09_w7Cu7khA9M2EGEQ)
+
+```
 
 Create, install and activate the easyamplicon2 environment
 **Note: Choose one of the two options: direct installation or download and unzip for installation. If one method fails, try the other.**

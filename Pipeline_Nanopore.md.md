@@ -101,7 +101,7 @@ OTU/ASV 序列被视为特征（Feature），需要构建每个样本中这些�
 
 对样本间测序深度差异进行标准化。使用 R 的 vegan 包脚本对 `result/otutab.txt` 进行重抽样稀释，使所有样本统一抽样深度（例如 139 reads），输出稀释后的特征表 `result/otutab_rare.txt` 和多样性指标 `result/alpha/vegan.txt`。然后再次用 `usearch -otutab_stats` 检查稀释后表的统计信息。
 
-6. α 多样性
+## 6. α 多样性
 
 计算 α 多样性指数：使用 USEARCH 的 -alpha_div 命令计算诸如 Shannon、Simpson、ACE 等 14 种多样性指数（但 Chao1 在此工具中计算有误，建议不用）。例：
 
@@ -114,7 +114,7 @@ usearch -alpha_div result/otutab_rare.txt -output result/alpha/alpha.txt
 
 高丰度特征筛选：可根据分组计算特征在各组中的平均丰度，然后筛选出高丰度特征（例如平均丰度 > 0.1%），生成各组共有和特有 OTU 列表。也可使用在线工具绘制 Venn 图或热图展示分组特征。
 
-7. β 多样性
+## 7. β 多样性
 
 计算样本间差异和可视化所需的距离矩阵及树构建：
 
@@ -122,7 +122,7 @@ usearch -alpha_div result/otutab_rare.txt -output result/alpha/alpha.txt
 
 距离矩阵：使用 usearch -beta_div 基于稀释后特征表 (otutab_rare.txt) 生成多种样本间距离矩阵（如 Bray-Curtis、Jaccard、Unifrac 等），文件前缀为 result/beta/。这些可用于后续的PCoA/NMDS分析。
 
-8. 注释汇总
+## 8. 注释汇总
 
 输出 OTU 与物种的对应关系：
 
@@ -132,7 +132,7 @@ usearch -alpha_div result/otutab_rare.txt -output result/alpha/alpha.txt
 
 这些结果可用于绘制分类丰度图（柱状图、饼图等）。
 
-9. 参考数据库定量表
+## 9. 参考数据库定量表
 
 为功能预测准备参考OTU表：将序列比对到 Greengenes 97% OTUs 库，生成用于 PICRUSt 等工具的 OTU 表。示例命令：
 
@@ -141,17 +141,15 @@ vsearch --usearch_global temp/filtered.fa --db ${db}/gg/97_otus.fa --otutabout r
 
 该表描述了输入序列与 Greengenes OTU 的映射关系，可用 usearch -otutab_stats 查看统计信息。
 
-10. 清理和提交
+## 10. 清理和提交
 
 删除中间大文件（如 temp/*.fq）释放磁盘空间。
 
 计算原始序列文件的 MD5 值（md5sum seq/*.fastq > result/md5sum.txt）以便提交时校验数据完整性。
 
-Emu 软件流程（可选）
+### Emu 软件流程（可选）
 
-除了传统的 OTU/ASV 分析，EasyAmplicon2 还支持 Emu 软件的快速物种注释流程。Emu 通过将全长16S序列直接比对到参考数据库（如 SILVA、GTDB）来生成物种丰度谱，适用于需要快速物种组成分析的场景
-pubmed.ncbi.nlm.nih.gov
-。主要步骤包括：
+除了传统的 OTU/ASV 分析，EasyAmplicon2 还支持 Emu 软件的快速物种注释流程。Emu 通过将全长16S序列直接比对到参考数据库（如 SILVA、GTDB）来生成物种丰度谱，适用于需要快速物种组成分析的场景pubmed.ncbi.nlm.nih.gov。主要步骤包括：
 
 Reads 重标记：为每个样本的原始 FASTQ 文件加样本前缀（同样使用 usearch -fastx_relabel），以便混合后仍可区分来源。
 

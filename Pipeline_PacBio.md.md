@@ -1,7 +1,10 @@
 
-# EasyAmplicon 2 tutorial--PacBio Pipeline
+# 易扩增子 (EasyAmplicon) 流程教程-PacBio Pipeline
+EasyAmplicon Tutorial - PacBio Pipeline
 
 本工作流处理全长扩增子测序数据（如 PacBio 的 16S），生成 OTU 或 ASV 表格、分类注释以及多样性分析结果。使用 Bash/Conda 环境中的 USEARCH、VSEARCH、Cutadapt、seqkit 等命令行工具，并辅以 R 脚本进行元数据处理和过滤。主要步骤如下。
+
+This workflow processes full-length amplicon sequencing data (such as PacBio's 16S) to generate OTU or ASV tables, taxonomic annotations, and diversity analysis results. It uses command-line tools such as USEARCH, VSEARCH, Cutadapt, and seqkit in a Bash/Conda environment, supplemented by R scripts for metadata processing and filtering. The main steps are as follows.
 
 ## 1. 设置与输入数据 / Setup and Input Data
 
@@ -18,16 +21,19 @@ conda activate easyAmplicon2
 ```
 
 - **元数据 / Metadata:** 准备 `result/metadata.txt`，至少包含 `SampleID` 与 `Description`。如需去掉 Windows 回车符：
+- **Metadata:** Prepare `result/metadata.txt`, which contains at least `SampleID` and `Description`. To remove Windows carriage returns:
 ```bash
 sed -i 's/\r//' result/metadata.txt
 ```
 
 - **测序数据 / Sequencing reads:** 将原始 PacBio reads 放入 `seq/`，统计文件：
+- **Sequencing reads:** Put raw PacBio reads into `seq/`, statistics files:
 ```bash
 seqkit stat seq/*.fastq > result/seqkit.txt
 ```
 
 - **参考数据库 / Reference databases:** 确保 16S 数据库（如 SILVA）已解压可用。
+- **Reference databases:** Make sure the 16S database (such as SILVA) is unpacked and available.
 
 ## 2. Reads 合并与重命名 / Read Merging and Renaming
 ```bash
@@ -142,6 +148,7 @@ iqtree -s otus_aligned.fas -bb 1000 -alrt 1000 -nt AUTO -pre iqtree/otus
 ---
 
 本工作流将原始 PacBio 扩增子数据转化为计数表、多样性指标、系统发育树及预测功能谱，便于后续分析。
+This workflow converts raw PacBio amplicon data into count tables, diversity metrics, phylogenetic trees, and predicted functional profiles for subsequent analysis.
 
 **References:**
 

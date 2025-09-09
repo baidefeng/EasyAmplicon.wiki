@@ -19,9 +19,9 @@ Using Windows 10+ as example:
 
 - [Second-generation amplicon analysis pipeline 二代扩增子分析流程](Pipeline_Illumina.md)  
 
-- [PacBio amplicon data analysis pipeline PacBio扩增子数据分析流程](Pipeline_PacBio.md)  
+- [PacBio amplicon data analysis pipeline PacBio 扩增子数据分析流程](Pipeline_PacBio.md)  
 
-- [Nanopore amplicon data analysis pipeline Nanopore扩增子数据分析流程](Pipeline_Nanopore.md)  
+- [Nanopore amplicon data analysis pipeline Nanopore 扩增子数据分析流程](Pipeline_Nanopore.md)  
 
 - [Statistics and illustration pipeline 统计与绘图流程](StatPlots.md)  
 

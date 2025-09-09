@@ -1,4 +1,4 @@
-Install Dependency (安装依赖软件)
+# Install Dependency (安装依赖软件)
 All the software backup can be found in
 
 FTP: [Filezilla](https://filezilla-project.org/index.php) visiting FTP download.nmdc.cn in anonymous. In tools directory, you can find all the software and packages in amplicon and different system supporting such mac, win
@@ -17,10 +17,10 @@ R packages quick install
 
 The statistics and visualization may require > 500 R packages. Installation is time-consuming and may also rely on other compilation tools. You can download all needed R packages in https://pan.baidu.com/s/1Ikd_47HHODOqC3Rcx6eJ6Q?pwd=0315 db/win/4.x.zip or db/mac/R4.2_mac_libraryX86_64.zip, then unzip and take the 4.x folder in C:\Users[$UserName]\AppData\Local\R\win-library\
 
-# Note: If an R package is missing, you can install it separately using the following methods
-# For example, the DADA2 package is hosted on Bioconductor and needs to be installed via BiocManager.
-# Please open your R or Rstudio, and enter and execute the following commands in the Console:
-# First, install BiocManager's core management tool, BiocManager
+Note: If an R package is missing, you can install it separately using the following methods
+For example, the DADA2 package is hosted on Bioconductor and needs to be installed via BiocManager.
+Please open your R or Rstudio, and enter and execute the following commands in the Console:
+First, install BiocManager's core management tool, BiocManager
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 # Then, install DADA2 via BiocManager
@@ -41,42 +41,42 @@ Method 2. Download by the mirror site in BaiduNetDisk: https://pan.baidu.com/s/1
 
 Method 3. git clone https://github.com/YongxinLiu/EasyAmplicon and git clone https://github.com/YongxinLiu/EasyMicrobiome. Note: fatal: unable to access can retry.
 
-Install Conda (安装Conda)
-# Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
+# Install Conda (安装Conda)
+Download the latest version of miniconda3 v24.9.2, installation date 2024/11/12, 141.47 Mb
 wget -c https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 
-# Install, -b for batch, -f for no prompt, -p for directory, type yes for license agreement
+Install, -b for batch, -f for no prompt, -p for directory, type yes for license agreement
 bash Miniconda3-latest-Linux-x86_64.sh -b -f 
 
-# Activate, then close and reopen the terminal, success if (base) appears before the prompt
+Activate, then close and reopen the terminal, success if (base) appears before the prompt
 ~/miniconda3/condabin/conda init
 source ~/.bashrc
 
-# Check version, conda 25.5.1, python 3.13.5
+Check version, conda 25.5.1, python 3.13.5
 conda -V  # 25.5.1
 python --version  # 3.13.5
 
-# Add frequently used channels
+Add frequently used channels
 conda config --add channels bioconda # 生物软件 / Bioconda for bioinformatics software
 conda config --add channels conda-forge # Highest priority / Conda-forge has the highest priority
 
-# The default conda configuration file is ~/.condarc. Check the configuration file location
+The default conda configuration file is ~/.condarc. Check the configuration file location
 
-# You are using a new version of Conda (≥24), which requires users to manually accept the Terms of Service (ToS) for each source, otherwise the corresponding channel cannot be used.
-# conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
-# conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+You are using a new version of Conda (≥24), which requires users to manually accept the Terms of Service (ToS) for each source, otherwise the corresponding channel cannot be used.
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 
-# mamba is a CLI tool for managing environments. Compared to conda, mamba rewrites some of conda's functions in C++, significantly improving operational efficiency. It can perform parallel downloads and uses libsolv from the rpm package management tool to resolve environment dependencies faster.
+mamba is a CLI tool for managing environments. Compared to conda, mamba rewrites some of conda's functions in C++, significantly improving operational efficiency. It can perform parallel downloads and uses libsolv from the rpm package management tool to resolve environment dependencies faster.
 conda install mamba -y
 mamba install pandas -y
 mamba install conda-pack -y
 
-#conda config --set channel_priority strict #设置严格的仓库优先级（最好不要使用）/ Set strict channel priority (better not to use)
-#conda config --set channel_priority flexible #禁用仓库优先级 / Disable channel priority
+conda config --set channel_priority strict #设置严格的仓库优先级（最好不要使用）/ Set strict channel priority (better not to use)
+conda config --set channel_priority flexible #禁用仓库优先级 / Disable channel priority
 
 conda config --show-sources
 
-# List conda environments
+List conda environments
 conda env list
 For more Chinese tutorials on conda installation and use, please refer to: [Nature Method: Bioconda solves the trouble of biological software installation](https://mp.weixin.qq.com/s/SzJswztVB9rHVh3Ak7jpfA)
 
